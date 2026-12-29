@@ -1,0 +1,17 @@
+/* Single source of truth for the visual identity. Components use names, never hex values. */
+@theme {
+  --color-paper: #fbfcfc;
+  --color-ink: #1c2126;
+  --color-muted: #5a6167;
+  --color-accent: #1f4e6b;
+  --color-accent-strong: #143649;
+  --color-band: #22333f;
+  --color-on-band: #f4f6f7;
+  --color-rule: #d5dadd;
+  --color-placeholder: #dde1e3;
+}
+
+@theme inline {
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+}
