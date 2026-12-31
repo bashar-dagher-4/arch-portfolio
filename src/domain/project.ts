@@ -23,7 +23,10 @@ const phaseSchema = z.object({
 });
 
 export const projectSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  slug: z
+    .string()
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+    .refine((slug) => slug !== "type", "Reserved by the /projects/type route"),
   title: text,
   type: z.enum(PROJECT_TYPES),
   status: z.enum(PROJECT_STATUSES),
