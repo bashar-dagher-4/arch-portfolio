@@ -1,14 +1,17 @@
+import Link from "next/link";
+import { buttonStyles } from "@/ui/button-styles";
 import { Container } from "@/ui/container";
-import { DrawingPlaceholder } from "@/ui/drawing-placeholder";
+import { MediaFrame } from "@/ui/media";
 
 type HeroProps = {
   title: string;
   intro: string;
   drawingLabel: string;
+  cta: string;
 };
 
 /** Presentation only: content arrives through props. */
-export function Hero({ title, intro, drawingLabel }: HeroProps) {
+export function Hero({ title, intro, drawingLabel, cta }: HeroProps) {
   return (
     <section aria-labelledby="hero-title">
       <Container className="grid items-center gap-12 py-16 md:grid-cols-[3fr_2fr] md:py-24">
@@ -20,8 +23,11 @@ export function Hero({ title, intro, drawingLabel }: HeroProps) {
             {title}
           </h1>
           <p className="mt-7 max-w-lg text-lg leading-relaxed">{intro}</p>
+          <Link href="/#work" className={`${buttonStyles("primary")} mt-8`}>
+            {cta}
+          </Link>
         </div>
-        <DrawingPlaceholder label={drawingLabel} />
+        <MediaFrame media={{ alt: drawingLabel, caption: drawingLabel, width: 1600, height: 1200, fit: "contain" }} />
       </Container>
     </section>
   );
