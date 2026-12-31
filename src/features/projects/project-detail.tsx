@@ -46,15 +46,15 @@ export function ProjectDetail({ project, related }: { project: Project; related:
 
         <nav aria-label={t.phaseNav} className="flex flex-wrap gap-x-7 border-y border-ink">
           {phases.map((p) => (
-            <a key={p.kind} href={`#${p.kind}`} className="inline-flex min-h-11 items-center hover:underline">
+            <a key={p.kind} href={`#phase-${p.kind}`} className="inline-flex min-h-11 items-center hover:underline">
               {t.phases[p.kind]}
             </a>
           ))}
         </nav>
 
         {phases.map((phase) => (
-          <section key={phase.kind} id={phase.kind} aria-labelledby={`${phase.kind}-title`} className="border-b border-rule py-12">
-            <h2 id={`${phase.kind}-title`} className="mb-6 font-serif text-3xl">{t.phases[phase.kind]}</h2>
+          <section key={phase.kind} id={`phase-${phase.kind}`} aria-labelledby={`phase-${phase.kind}-title`} className="border-b border-rule py-12">
+            <h2 id={`phase-${phase.kind}-title`} className="mb-6 font-serif text-3xl">{t.phases[phase.kind]}</h2>
             <div className={`grid items-start gap-6 ${phase.images.length > 1 ? "md:grid-cols-2" : ""}`}>
               {phase.images.map((media) => (
                 <figure key={media.alt}>

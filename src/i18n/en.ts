@@ -57,7 +57,7 @@ export const en = {
       construction: "Construction",
       photography: "Final photography",
     },
-    concept: { title: "Concept", context: "Context", response: "Response" },
+    concept: { title: "Design concept", context: "Context", response: "Response" },
     phaseNav: "Project phases",
     related: "Related projects",
     sample: "Sample",
