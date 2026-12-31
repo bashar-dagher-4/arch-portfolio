@@ -1,3 +1,4 @@
+import { buttonStyles } from "@/ui/button-styles";
 import Link from "next/link";
 import { profile } from "@/config/profile";
 import { site } from "@/config/site";
@@ -22,7 +23,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <a href={profile.cvPath} download className="inline-flex min-h-11 items-center bg-accent px-3 text-white md:px-4 hover:bg-accent-strong">
+          <a href={profile.cvPath} download className={buttonStyles("primary")}>
             {cv}
           </a>
           <MobileMenu links={links} navLabel={navLabel} openLabel={openMenu} closeLabel={closeMenu} />

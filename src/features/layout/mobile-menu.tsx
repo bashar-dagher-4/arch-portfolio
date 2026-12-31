@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonStyles } from "@/ui/button-styles";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
@@ -28,7 +29,7 @@ export function MobileMenu({ links, navLabel, openLabel, closeLabel }: MobileMen
       <button
         type="button"
         aria-haspopup="dialog"
-        className="min-h-11 cursor-pointer border border-ink px-3"
+        className={buttonStyles("outline")}
         onClick={() => dialog.current?.showModal()}
       >
         {openLabel}
@@ -39,7 +40,7 @@ export function MobileMenu({ links, navLabel, openLabel, closeLabel }: MobileMen
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-paper p-5 text-ink"
       >
         <div className="flex justify-end">
-          <button type="button" className="min-h-11 cursor-pointer border border-ink px-4" onClick={close}>
+          <button type="button" className={buttonStyles("outline")} onClick={close}>
             {closeLabel}
           </button>
         </div>

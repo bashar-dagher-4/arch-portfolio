@@ -9,6 +9,8 @@
   --color-on-band: #f4f6f7;
   --color-rule: #d5dadd;
   --color-placeholder: #dde1e3;
+
+  --radius-control: 0.5rem;
 }
 
 @theme inline {

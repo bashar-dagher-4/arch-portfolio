@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonStyles } from "@/ui/button-styles";
 import { useState } from "react";
 
 type CopyEmailButtonProps = {
@@ -20,7 +21,7 @@ export function CopyEmailButton({ email, labels }: CopyEmailButtonProps) {
   }
 
   return (
-    <button type="button" onClick={copy} className="min-h-11 cursor-pointer border border-on-band/60 px-4">
+    <button type="button" onClick={copy} className={buttonStyles("outlineOnBand")}>
       <span aria-live="polite">{labels[status]}</span>
     </button>
   );
