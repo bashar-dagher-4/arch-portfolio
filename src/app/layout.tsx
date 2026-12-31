@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
   },
+  twitter: { card: "summary_large_image" },
   robots: { index: site.isIndexable, follow: site.isIndexable },
 };
 

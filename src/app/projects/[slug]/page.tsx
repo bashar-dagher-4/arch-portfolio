@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { site } from "@/config/site";
 import { projectRepository } from "@/content/repository";
 import { ProjectDetail } from "@/features/projects/project-detail";
+import { JsonLd } from "@/features/seo/json-ld";
+import { projectSchemas } from "@/features/seo/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,5 +28,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProjectPage(props: Props) {
   const project = await findProject(props);
-  return <ProjectDetail project={project} related={await projectRepository.getRelated(project.slug)} />;
+  const related = await projectRepository.getRelated(project.slug);
+
+  return (
+    <>
+      {projectSchemas(project, site.name, site.url).map((schema) => (
+        <JsonLd key={schema["@type"]} data={schema} />
+      ))}
+      <ProjectDetail project={project} related={related} />
+    </>
+  );
 }
